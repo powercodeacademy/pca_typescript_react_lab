@@ -4,8 +4,13 @@ import React from "react"
 // The component expects: name (string), fuel (number), isOperational (boolean)
 // 1. Create an interface called SpaceshipStatusProps
 // 2. Add the interface as the type for the props parameter
+interface SpaceshipStatusProps {
+  name: string
+  fuel: number
+  isOperational: boolean
+}
 
-export function SpaceshipStatus(props) {
+export function SpaceshipStatus(props: SpaceshipStatusProps) {
   return (
     <div className="spaceship-status">
       <h2>{props.name}</h2>
