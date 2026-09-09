@@ -14,31 +14,41 @@ import React from "react"
 // 3. Mark optional properties with the ? operator
 // 4. Add the interface to the component's props parameter
 // 5. Use destructuring with default values for optional props
+interface PlanetCardProps {
+name: string
+type: "terrestrial" | "gas-giant" | "ice-giant" | "dwarf"
+distanceFromSun: number
+hasRings?: boolean
+moons?: number
+}
+export function PlanetCard({
+  name,
+  type,
+  distanceFromSun,
+  hasRings = false,
+  moons = 0,
+}: PlanetCardProps) {
 
-export function PlanetCard(props) {
-  const hasRings = props.hasRings || false
-  const moons = props.moons || 0
-
-  return (
-    <div className="planet-card">
-      <h2>🪐 {props.name}</h2>
-      <p>
-        <strong>Type:</strong> {props.type}
-      </p>
-      <p>
-        <strong>Distance from Sun:</strong> {props.distanceFromSun} AU
-      </p>
-      <p>
-        <strong>Has Rings:</strong> {hasRings ? "Yes" : "No"}
-      </p>
-      <p>
-        <strong>Moons:</strong> {moons}
-      </p>
-      <div className="planet-stats">
-        <span className={`planet-type ${props.type}`}>
-          {props.type.toUpperCase()}
-        </span>
-      </div>
-    </div>
+return (
+<div className="planet-card">
+<h2>🪐 {name}</h2>
+<p>
+<strong>Type:</strong> {type}
+</p>
+<p>
+<strong>Distance from Sun:</strong> {distanceFromSun} AU
+</p>
+<p>
+<strong>Has Rings:</strong> {hasRings ? "Yes" : "No"}
+</p>
+<p>
+<strong>Moons:</strong> {moons}
+</p>
+<div className="planet-stats">
+<span className={`planet-type ${type}`}>
+{type.toUpperCase()}
+</span>
+</div>
+</div>
   )
 }
