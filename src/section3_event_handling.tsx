@@ -12,21 +12,26 @@ import React from "react"
 //    - Use React.MouseEvent<HTMLButtonElement> for button click events
 //    - Use React.ChangeEvent<HTMLInputElement> for input change events
 // 3. Add the interface to the component's props parameter
+interface SpaceshipControlsProps {
+  onEngineToggle: () => void
+  onSpeedChange: (speed: number) => void
+  onEmergencyStop: () => void
+}
 
-export function SpaceshipControls(props) {
-  const handleEngineToggle = (event) => {
+export function SpaceshipControls({onEngineToggle, onSpeedChange, onEmergencyStop,}: SpaceshipControlsProps) {
+  const handleEngineToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault()
-    props.onEngineToggle()
+    onEngineToggle()
   }
 
-  const handleSpeedChange = (event) => {
+  const handleSpeedChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const speed = Number(event.target.value)
-    props.onSpeedChange(speed)
+    onSpeedChange(speed)
   }
 
-  const handleEmergencyStop = (event) => {
+  const handleEmergencyStop = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault()
-    props.onEmergencyStop()
+    onEmergencyStop()
   }
 
   return (

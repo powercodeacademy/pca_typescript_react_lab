@@ -3,18 +3,27 @@ import React, { useState } from "react"
 // Step 1: Create type definitions
 // TODO: Create a union type called Status with values: "idle" | "loading" | "success" | "error"
 // TODO: Create an interface called Task with: id (string), title (string), completed (boolean)
+type Status = "idle" | "loading" | "success" | "error"
+interface Task {
+  id: string
+  title: string
+  completed: boolean
+  planet: string
+}
+
+type Planet = "mercury" | "venus" | "earth" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune"
 
 export function TaskManager() {
   // Step 2: Add TypeScript types to these useState hooks
 
   // TODO: Add explicit type annotation - this should be useState<number>
-  const [taskCount, setTaskCount] = useState(0)
+  const [taskCount, setTaskCount] = useState<number>(0)
 
   // TODO: Add type annotation using your Status union type
-  const [status, setStatus] = useState("idle")
+  const [status, setStatus] = useState<Status>("idle")
 
-  // TODO: Add type annotation using your Task interface as an array
-  const [tasks, setTasks] = useState([])
+  const [selectedPlanet, setSelectedPlanet] = useState<Planet>("earth")
+  const [tasks, setTasks] = useState<Task[]>([])
 
   // Helper functions (already properly typed - don't change these)
   const incrementCount = (): void => {
@@ -22,16 +31,17 @@ export function TaskManager() {
   }
 
   const updateStatus = (newStatus: string): void => {
-    setStatus(newStatus as any) // This will be type-safe once you add the proper type above
+    setStatus(newStatus as Status)
   }
 
   const addTask = (): void => {
-    const newTask = {
+    const newTask: Task = {
       id: Date.now().toString(),
       title: `Task ${tasks.length + 1}`,
       completed: false,
+      planet: selectedPlanet,
     }
-    setTasks((prev) => [...prev, newTask])
+    setTasks(prev => [...prev, newTask])
   }
 
   const toggleTask = (id: string): void => {
@@ -41,6 +51,17 @@ export function TaskManager() {
       )
     )
   }
+
+  const planets: Planet[] = [
+    "mercury",
+    "venus",
+    "earth",
+    "mars",
+    "jupiter",
+    "saturn",
+    "uranus",
+    "neptune",
+  ]
 
   return (
     <div>
@@ -60,11 +81,28 @@ export function TaskManager() {
 
       <div>
         <h2>Tasks ({tasks.length})</h2>
+
+        <label htmlFor="planet-select">Planet:</label>
+        <select
+          id="planet-select"
+          value={selectedPlanet}
+          onChange={(e) => {
+            const planet = e.target.value as Planet
+            setSelectedPlanet(planet)
+          }}
+        >
+          {planets.map((planet) => (
+            <option key={planet} value={planet}>
+              {planet}
+            </option>
+          ))}
+        </select>
+
         <button onClick={addTask}>Add Task</button>
         {tasks.map((task) => (
           <div key={task.id}>
             <span>
-              {task.title} - {task.completed ? "✓" : "○"}
+              {task.title} ({task.planet}) - {task.completed ? "✓" : "○"}
             </span>
             <button onClick={() => toggleTask(task.id)}>Toggle</button>
           </div>
